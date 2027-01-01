@@ -612,10 +612,7 @@ a { color: inherit; }
   aspect-ratio: 4/5;
   object-fit: cover;
 }
-.carousel__slide img.gallery-photo--january-15 { filter: brightness(.86) saturate(.83) contrast(1.03); object-position: 50% 38%; }
-.carousel__slide img.gallery-photo--january-16 { filter: sepia(.11) saturate(1.08) brightness(.97) contrast(1.12); object-position: 50% 70%; transform: scale(1.24); transform-origin: 50% 65%; }
-.carousel__slide img.gallery-photo--january-17 { filter: brightness(.85) contrast(1.30) sepia(.13) saturate(.96); object-position: 50% 35%; transform: scale(1.12); transform-origin: 50% 38%; }
-.carousel__slide img.gallery-photo--january-18 { filter: sepia(.07) saturate(.92) brightness(.91) contrast(1.08); object-position: 50% 100%; transform: scale(1.20); transform-origin: 56% 77%; }
+.carousel__slide img.gallery-photo--january-15 { filter: saturate(.68) hue-rotate(-8deg) brightness(.83) contrast(1.08); object-position: 50% 38%; }
 .carousel__slide img.gallery-photo--top { object-position: 50% 22%; }
 .carousel__slide img.gallery-photo--client-focus { object-position: 50% 58%; }
 .carousel__slide img.gallery-photo--zoom-sm { transform: scale(1.14); }
