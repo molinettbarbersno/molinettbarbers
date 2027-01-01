@@ -612,7 +612,7 @@ a { color: inherit; }
   aspect-ratio: 4/5;
   object-fit: cover;
 }
-.carousel__slide img.gallery-photo--january-15 { filter: saturate(.68) hue-rotate(-8deg) brightness(.83) contrast(1.08); object-position: 50% 38%; }
+.carousel__slide img.gallery-photo--january-15 { filter: brightness(.88) contrast(1.12) saturate(1.02) hue-rotate(-7deg); object-position: 50% 38%; }
 .carousel__slide img.gallery-photo--top { object-position: 50% 22%; }
 .carousel__slide img.gallery-photo--client-focus { object-position: 50% 58%; }
 .carousel__slide img.gallery-photo--zoom-sm { transform: scale(1.14); }
