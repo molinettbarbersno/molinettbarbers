@@ -936,23 +936,33 @@ a { color: inherit; }
 @media (max-width: 1050px) { .price-menu { grid-template-columns: repeat(2,minmax(0,1fr)); } .price-menu__category:first-child { grid-row: span 2; } }
 @media (max-width: 699px) { .services-section { padding-top: 3.5rem; padding-bottom: 3rem; } .price-menu { grid-template-columns: 1fr; gap: .9rem; } .price-menu__category:first-child { grid-row: auto; } .price-menu__category { padding: 1.25rem; } }
 
-/* New memberships notice in the main hero; in-flow to avoid overlap on phones. */
+/* Editorial award-style rosette, positioned in the hero's upper-right corner. */
 .hero-membership-notice {
-  display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
-  margin: 0 auto 1.25rem; text-decoration: none; color: #fff4e4; text-align: left;
+  position: absolute; z-index: 3; top: clamp(1rem, 3vw, 2.25rem);
+  right: clamp(.85rem, 4vw, 3.8rem); width: clamp(130px, 15vw, 176px);
+  display: block; line-height: 0; text-decoration: none;
+  transform: rotate(5deg); transform-origin: 50% 35%;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.46));
+  transition: transform .2s ease, filter .2s ease;
 }
-.hero-membership-notice__pin {
-  display: inline-grid; place-items: center; flex: 0 0 45px; width: 45px; height: 45px;
-  border-radius: 50%; color: #fff4e4; background: #c53625; border: 1px solid #ed7357;
-  font-size: .72rem; font-weight: 700; letter-spacing: .045em; line-height: 1;
-  box-shadow: 0 5px 18px rgba(0,0,0,.38);
+.hero-membership-notice__rosette { display:block; width:100%; height:auto; overflow:visible; }
+.hero-membership-notice .rosette-kicker { font: 700 11px var(--font-body), sans-serif; letter-spacing: 2px; }
+.hero-membership-notice .rosette-title-small { font: 600 13.5px var(--font-body), sans-serif; letter-spacing: .6px; }
+.hero-membership-notice .rosette-title { font: 600 17px var(--font-display), Georgia, serif; letter-spacing: .15px; }
+.hero-membership-notice .rosette-subtitle { font: 600 10.5px var(--font-body), sans-serif; }
+.hero-membership-notice .rosette-footer { font: 700 8.5px var(--font-body), sans-serif; letter-spacing: .9px; }
+.hero-membership-notice:hover, .hero-membership-notice:focus-visible {
+  transform: rotate(0) scale(1.035); filter: drop-shadow(0 8px 15px rgba(0,0,0,.55)) brightness(1.05);
 }
-.hero-membership-notice__label {
-  color: #fff4e4; font-size: .95rem; font-weight: 600; border-bottom: 1px solid #e7c5a3;
-  padding-bottom: .1rem; text-shadow: 0 2px 9px #000;
+.hero-membership-notice:focus-visible { outline: 2px solid #fff4df; outline-offset: 5px; border-radius: 45%; }
+@media (max-width: 899px) {
+  .hero-membership-notice { top: .8rem; right: 1rem; width: 130px; }
+  .hero-section__content { padding-top: 10.5rem; }
 }
-.hero-membership-notice:hover .hero-membership-notice__label { color: #f0c89a; }
-.hero-membership-notice:hover .hero-membership-notice__pin { background: #db3f2b; }
+@media (max-width: 359px) {
+  .hero-membership-notice { width: 118px; right: .65rem; }
+  .hero-section__content { padding-top: 9.5rem; }
+}
 
 /* Make each plan entitlement the primary visual feature, without altering its price. */
 .membership-card__feature {
@@ -995,8 +1005,5 @@ a { color: inherit; }
   .gift-card-panel__media { max-width: none; justify-self: center; }
 }
 @media (max-width: 559px) {
-  .hero-membership-notice { margin-bottom: .85rem; gap: .55rem; }
-  .hero-membership-notice__pin { flex-basis: 40px; height: 40px; width: 40px; font-size: .68rem; }
-  .hero-membership-notice__label { font-size: .85rem; }
   .gift-card-panel__cta { font-size: .76rem; padding: .65rem .7rem; min-height: 40px; }
 }
