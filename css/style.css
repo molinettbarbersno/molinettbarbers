@@ -1004,3 +1004,17 @@ a { color: inherit; }
 @media (max-width: 559px) {
   .gift-card-panel__cta { font-size: .76rem; padding: .65rem .7rem; min-height: 40px; }
 }
+
+/* Anonymous suggestion box, embedded from Molinett's Tally form. */
+.suggestion-section{padding-top:1rem;padding-bottom:3rem;scroll-margin-top:6rem}
+.suggestion-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1rem,4vw,3.5rem);align-items:center;padding:clamp(1.5rem,4vw,3.2rem);border:1px solid var(--color-line);border-radius:var(--radius-md);background:linear-gradient(135deg,#1f1b15 0%,#14120f 62%,#10100e 100%)}
+.suggestion-panel__copy .section__title{font-size:clamp(2.25rem,4vw,3.65rem);line-height:1.1;color:var(--color-ink)}
+.suggestion-panel__copy>p:not(.eyebrow){max-width:40ch;color:var(--color-ink-soft)}
+.suggestion-panel__tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem}
+.suggestion-panel__tags span{border:1px solid #5b4933;color:var(--color-accent);border-radius:3px;padding:.25rem .65rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.suggestion-panel__copy .suggestion-panel__privacy{font-size:.78rem;line-height:1.6;max-width:48ch}
+.suggestion-panel__privacy a{color:var(--color-accent);text-underline-offset:3px}
+.suggestion-panel__copy .text-link{font-size:.83rem}
+.suggestion-panel__form{min-width:0;background:#11100d;border-radius:var(--radius-md);padding:.5rem;overflow:hidden}
+.suggestion-panel__form iframe{display:block;width:100%;border:0;min-width:0}
+@media(max-width:759px){.suggestion-panel{grid-template-columns:1fr;gap:1.2rem;padding:1.5rem 1.15rem}.suggestion-panel__form{padding:0}.suggestion-section{padding-bottom:2rem}}
