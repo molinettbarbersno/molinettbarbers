@@ -931,3 +931,68 @@ a { color: inherit; }
 .price-menu__cta { margin-top: 1.45rem; }
 @media (max-width: 1050px) { .price-menu { grid-template-columns: repeat(2,minmax(0,1fr)); } .price-menu__category:first-child { grid-row: span 2; } }
 @media (max-width: 699px) { .services-section { padding-top: 3.5rem; padding-bottom: 3rem; } .price-menu { grid-template-columns: 1fr; gap: .9rem; } .price-menu__category:first-child { grid-row: auto; } .price-menu__category { padding: 1.25rem; } }
+
+/* New memberships notice in the main hero; in-flow to avoid overlap on phones. */
+.hero-membership-notice {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+  margin: 0 auto 1.25rem; text-decoration: none; color: #fff4e4; text-align: left;
+}
+.hero-membership-notice__pin {
+  display: inline-grid; place-items: center; flex: 0 0 45px; width: 45px; height: 45px;
+  border-radius: 50%; color: #fff4e4; background: #c53625; border: 1px solid #ed7357;
+  font-size: .72rem; font-weight: 700; letter-spacing: .045em; line-height: 1;
+  box-shadow: 0 5px 18px rgba(0,0,0,.38);
+}
+.hero-membership-notice__label {
+  color: #fff4e4; font-size: .95rem; font-weight: 600; border-bottom: 1px solid #e7c5a3;
+  padding-bottom: .1rem; text-shadow: 0 2px 9px #000;
+}
+.hero-membership-notice:hover .hero-membership-notice__label { color: #f0c89a; }
+.hero-membership-notice:hover .hero-membership-notice__pin { background: #db3f2b; }
+
+/* Make each plan entitlement the primary visual feature, without altering its price. */
+.membership-card__feature {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .12rem;
+  min-height: 5rem; padding-top: .95rem; margin: .15rem 0 .75rem; font-weight: 500;
+}
+.membership-card__feature strong {
+  font: 500 clamp(1.7rem, 2.45vw, 2.1rem)/1.05 var(--font-display);
+  letter-spacing: -.025em; color: var(--color-ink);
+}
+.membership-card__feature > span { color: var(--color-accent); font-size: .88rem; font-weight: 600; }
+.membership-card--prive .membership-card__feature strong { color: #e4bf88; }
+
+/* Gift-card artwork is shown uncropped, with a direct purchase button over its dark lower-right corner. */
+.gift-card-section { scroll-margin-top: 6rem; padding-top: 0; padding-bottom: 3rem; }
+.gift-card-panel {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center; overflow: hidden; border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 12% 15%, #272219, #15130f 70%);
+  border: 1px solid var(--color-line);
+}
+.gift-card-panel__copy { padding: clamp(1.8rem, 5vw, 4rem); }
+.gift-card-panel__copy .section__title { font-size: clamp(2.2rem, 4.1vw, 3.8rem); line-height: 1.06; letter-spacing: -.025em; }
+.gift-card-panel__copy em { color: var(--color-accent); font-weight: 500; }
+.gift-card-panel__copy p:last-child { max-width: 36ch; margin-bottom: 0; color: var(--color-ink-soft); }
+.gift-card-panel__media { position: relative; width: 100%; max-width: 520px; justify-self: end; overflow: hidden; }
+.gift-card-panel__media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+.gift-card-panel__cta {
+  position: absolute; right: 3.4%; bottom: 3.1%; z-index: 1;
+  justify-content: center; min-height: 42px; padding: .7rem 1.05rem; white-space: nowrap;
+  border-color: #f7ead0; background: #f6ecd9; color: #1b140c;
+  font-weight: 600; font-size: .86rem; box-shadow: 0 4px 20px rgba(0,0,0,.38);
+}
+.gift-card-panel__cta:hover { background: #d7b382; border-color: #d7b382; }
+@media (max-width: 699px) {
+  .gift-card-section { padding-top: 0; padding-bottom: 2.5rem; }
+  .gift-card-panel { grid-template-columns: 1fr; }
+  .gift-card-panel__copy { padding: 1.65rem 1.4rem 1.8rem; }
+  .gift-card-panel__copy .section__title { font-size: clamp(2rem, 8vw, 3.1rem); }
+  .gift-card-panel__media { max-width: none; justify-self: center; }
+}
+@media (max-width: 559px) {
+  .hero-membership-notice { margin-bottom: .85rem; gap: .55rem; }
+  .hero-membership-notice__pin { flex-basis: 40px; height: 40px; width: 40px; font-size: .68rem; }
+  .hero-membership-notice__label { font-size: .85rem; }
+  .gift-card-panel__cta { font-size: .76rem; padding: .65rem .7rem; min-height: 40px; }
+}
